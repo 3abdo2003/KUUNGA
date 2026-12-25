@@ -1,0 +1,118 @@
+@import "tailwindcss";
+
+@theme {
+  /* KUUNGA Brand Identity Palette (Guidelines p.10) */
+  --color-obsidian: #1C1C1A;
+  --color-midnight: #16326F;
+  --color-linen: #F0EEDF;
+  --color-canvas: #FAFAF7;
+  --color-mist: #B1BFE2;
+  --color-vermilion: #FE4A2A;
+
+  /* Semantic Status Colors (accessible WCAG AA contrast) */
+  --color-status-success: #15803D;
+  --color-status-warning: #B45309;
+  --color-status-error: #B91C1C;
+
+  /* Typography */
+  --font-sans: "Plus Jakarta Sans", "Avenir Next", Avenir, -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-display: "Six Caps", "Arial Narrow", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+:root {
+  color-scheme: light;
+  --bg-page: #FAFAF7;
+  --bg-surface: #FFFFFF;
+  --bg-linen: #F0EEDF;
+  --bg-obsidian: #1C1C1A;
+  --border-subtle: rgba(28, 28, 26, 0.09);
+  --border-strong: rgba(28, 28, 26, 0.16);
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--bg-page);
+  color: #1C1C1A;
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  overflow-x: hidden;
+  background-color: var(--bg-page);
+  color: #1C1C1A;
+}
+
+.font-poster {
+  font-family: var(--font-display);
+  letter-spacing: 0.025em;
+  line-height: 0.84;
+  text-transform: uppercase;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.shadow-card {
+  box-shadow: 0 1px 2px rgba(28, 28, 26, 0.04), 0 8px 24px -6px rgba(28, 28, 26, 0.06);
+}
+
+.shadow-card-hover {
+  box-shadow: 0 2px 4px rgba(28, 28, 26, 0.05), 0 18px 36px -12px rgba(28, 28, 26, 0.12);
+}
+
+.poster-grain {
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 240 240' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.24'/%3E%3C/svg%3E");
+  background-size: 180px 180px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Smooth subtle scanner line animation */
+@keyframes scanBeam {
+  0%, 100% {
+    transform: translateY(0%);
+    opacity: 0.55;
+  }
+  50% {
+    transform: translateY(188px);
+    opacity: 1;
+  }
+}
+
+.animate-scan-beam {
+  animation: scanBeam 2.4s ease-in-out infinite;
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-in {
+  animation: fadeInUp 220ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+}

@@ -1,0 +1,761 @@
+Concert Ticketing Platform --- UI/UX Design Specification
+1. Product vision
+This is a complete event-ticketing ecosystem with three connected
+experiences:
+1. Customer-facing platform: Discover events, review details,
+   select tickets, pay, and receive digital tickets.
+2. Gate staff / scanner application: Scan QR codes, validate
+   tickets, prevent duplicate entry, and review ticket details.
+3. Admin dashboard: Create and manage events, ticket categories,
+   inventory, orders, customers, check-ins, staff, and reporting.
+The visual direction combines: - Apple-inspired design: strong
+typography, whitespace, restrained motion, polished details, and clear
+hierarchy. - Ticketmaster-inspired functionality: event discovery,
+event information, ticket selection, checkout, and ticket management. -
+Stripe-inspired administration: structured data, useful analytics,
+clear statuses, and efficient workflows. - Linear-inspired
+consistency: predictable navigation, compact interactions, and
+reusable components.
+
+The three experiences should share one design system but should not look
+identical. The customer website should feel entertainment-focused; the
+admin should feel operational and professional; the scanner should
+prioritize speed and certainty.
+Core design principles
+- Minimal, but not empty.
+- Premium, but not complicated.
+- Event photography should carry much of the visual impact.
+- Every page should have a clear primary action.
+- Use consistent spacing, typography, and component behavior.
+- Prefer subtle, purposeful animation over decorative effects.
+- Design mobile experiences intentionally rather than shrinking
+  desktop layouts.
+- Provide immediate feedback for every important interaction.
+- Maintain accessibility through contrast, labels, keyboard support,
+  and non-color status indicators.
+2. Customer-facing website
+The customer journey should be simple:
+
+Discover event → Review event → Select tickets → Checkout → Payment
+confirmation → Access ticket.
+2.1 Homepage
+The homepage should immediately communicate what the platform offers and
+direct users toward events.
+Hero section
+Include: - Large featured event image or carefully optimized background
+video. - Event or campaign title. - Artist or performer name. - Date and
+venue. - City or location. - Primary CTA: Get Tickets. - Secondary
+CTA: Explore Events.
+
+Use a dark or image-led hero if that works with the existing brand
+identity. Keep text readable with a controlled overlay rather than
+excessive gradients or decorative effects.
+Homepage structure
+1. Navigation: Logo, Explore, Events, My Tickets, Sign In /
+   Account.
+2. Hero: Featured event or campaign.
+3. Trending events: Popular upcoming events.
+4. Categories: Music, festivals, electronic, comedy, live
+   performances, and other relevant categories.
+5. Upcoming events: Events happening soon.
+6. Featured venues: Popular venues or locations.
+7. Newsletter / updates: Optional email signup.
+8. Footer: Support, contact, terms, privacy, social links.
+Event cards
+Each reusable event card should contain: - Event cover image. - Event
+title. - Date and time. - Venue and location. - Starting ticket price. -
+Optional category label. - Optional availability indicator, only when
+accurate.
+
+Interactions: - Desktop hover: slight image zoom and subtle card
+elevation. - Arrow or CTA shifts subtly on hover. - Mobile: the entire
+card is tappable. - Show skeleton placeholders while loading. - Keep
+metadata concise; do not overload cards with descriptions, ratings, and
+multiple actions.
+2.2 Event discovery page
+The discovery page should support quick browsing and useful filtering.
+
+Include: - Page title and short introduction. - Search field. - Location
+selector. - Date filter. - Category filter. - Sort control. - Event
+grid.
+
+Suggested filters: - All events. - This weekend. - This month. -
+Music. - Festivals. - Live performances. - Price range. - Venue or
+location.
+
+Desktop: - Use a compact horizontal filter row or a left filter
+sidebar. - Keep results visible while filters are adjusted.
+
+Mobile: - Use a clear search field and a Filters button. - Open
+filters in a bottom sheet. - Show active filters as removable chips. -
+Make clearing all filters easy.
+
+Search should support event names, artists, venues, and locations.
+Include useful empty states and suggestions when no results are found.
+2.3 Event details page
+This is the main decision-making page. It should answer the customer's
+questions before asking them to buy.
+Event hero
+- Wide cover image.
+- Event title and artist/performer.
+- Date and time.
+- Venue and location.
+- Share action.
+- Primary Get Tickets action.
+Event information
+- Description.
+- Lineup or performers.
+- Doors-open time and event start time.
+- Age restrictions.
+- Entry requirements.
+- Venue information and directions.
+- Accessibility information, where available.
+- Refund and cancellation policy.
+- Organizer contact or support details.
+Ticket selection
+Present each ticket type as a selectable card. Each card should show: -
+Ticket category name. - Price. - Short description or included
+benefits. - Availability status. - Sales window where relevant. -
+Quantity selector.
+
+Example ticket categories: - Early Bird. - Regular. - VIP. -
+Backstage. - Student. - Group ticket.
+
+The selected state must be visually obvious and accessible. Quantity
+controls need large tap targets and should enforce configured limits.
+
+For general-admission events, keep ticket selection simple. For reserved
+seating events, provide a separate interactive seating-map experience
+rather than forcing a general-admission pattern onto it.
+
+Show the running total clearly. Explain fees before checkout, not after
+payment details have been entered.
+3. Checkout experience
+Checkout should be focused and predictable. Avoid unnecessary
+navigation, unrelated promotions, and long forms.
+Recommended checkout flow
+1. Customer details.
+2. Order review.
+3. Payment.
+4. Confirmation.
+Depending on the payment provider and product requirements, order review
+and customer details may be combined. Keep the number of steps as low as
+possible without hiding important information.
+Customer details
+Collect only what is genuinely required: - Full name. - Email address. -
+Phone number, if required for support or event operations.
+
+Use clear labels, helpful input examples, and inline validation. Do not
+rely on placeholder text as the only label.
+Order summary
+Display: - Event name and date. - Ticket categories and quantities. -
+Subtotal. - Booking or service fees. - Discounts, if applicable. - Final
+total.
+
+Desktop: - Keep the order summary visible beside the form.
+
+Mobile: - Use a collapsible order summary. - Keep the final amount
+visible near the primary CTA.
+Checkout behavior
+- Clearly display all fees before payment.
+- Preserve entered information when users navigate backward.
+- Validate fields inline.
+- Disable the payment CTA while processing.
+- Prevent duplicate payment submissions.
+- Show a clear loading state.
+- Handle payment failures with a retry path.
+- Do not lose the customer's order context after a failed payment.
+- Use a countdown only if inventory is genuinely reserved for a
+  defined period.
+Payment success
+After the payment provider confirms payment: - Show a clear success
+state. - Display the order reference. - Show event details and purchased
+ticket categories. - Confirm ticket delivery by email. - Provide View
+Tickets and Download Tickets actions. - Explain what to do if the
+email does not arrive.
+
+Do not issue valid tickets merely because a customer reaches a success
+URL. Ticket issuance must follow verified payment confirmation, such as
+a trusted payment-provider webhook and server-side order processing.
+Payment failure
+Show: - A plain-language explanation. - Whether the payment was
+declined, cancelled, or could not be confirmed. - A retry action where
+appropriate. - A way to return to the order. - Support information for
+unresolved cases.
+
+Never imply that an order is paid when payment status is uncertain.
+4. Digital ticket experience
+The digital ticket should feel premium, but its primary purpose is fast,
+reliable entry.
+Ticket layout
+Include: - Event cover image or restrained brand treatment. - Event
+name. - Customer name, if required. - Ticket category. - Unique ticket
+reference. - Event date and time. - Venue. - Entry instructions. -
+Prominent QR code. - Ticket status where relevant.
+
+A boarding-pass-inspired layout can work well: structured information, a
+clear QR area, and a subtle perforation or separation treatment. Do not
+let decoration reduce QR readability.
+Ticket interactions
+- QR code should be large and unobstructed.
+- Ticket details can expand or collapse.
+- Allow access from the customer's account.
+- Provide a download or print option where appropriate.
+- Support Apple Wallet and Google Wallet if the implementation and
+  pass infrastructure support them.
+- Keep tickets accessible even if the delivery email is deleted.
+QR security requirements
+Do not encode a simple sequential ticket ID or customer information in a
+QR code and treat that as proof of validity.
+
+Recommended approach: - Generate a cryptographically secure, unique
+ticket token. - Use signed or otherwise securely verifiable tokens. -
+Store ticket state server-side. - Validate ticket status against the
+backend. - Atomically mark the ticket as used during successful
+check-in. - Avoid exposing personal information in the QR payload. -
+Support token revocation or invalidation when tickets are refunded,
+cancelled, or replaced.
+
+The QR code is a lookup/verification mechanism, not the security
+boundary by itself.
+5. Gate staff / QR scanner application
+The scanner is a separate, mobile-first experience. Do not bury it
+inside the admin dashboard.
+
+Gate staff need to answer one question immediately:
+
+Can this person enter with this ticket?
+
+The interface should minimize taps, reading, and navigation.
+5.1 Scanner home
+Show: - Current event. - Event date. - Assigned gate. - Staff member or
+device identity. - Connection status. - Number of successful
+check-ins. - Remaining tickets or expected attendees, if useful. - Large
+Start Scanning button. - Recent scan activity.
+
+Do not show revenue charts, customer marketing data, or unrelated
+administration controls.
+5.2 Scanning interface
+Use a full-screen camera view with: - Large scanning frame. - Clear
+scanning instruction. - Flashlight toggle. - Camera switch if
+supported. - Manual ticket-reference entry. - Camera permission
+guidance. - Visible network status. - Accessible controls and error
+messages.
+
+The camera should start quickly and remain stable. Avoid decorative
+overlays that obscure the QR code.
+5.3 Ticket validation states
+Use distinct, unmistakable states. Never communicate status through
+color alone; include text and an icon.
+Valid
+- Green success treatment.
+- Large VALID --- ENTRY APPROVED message.
+- Customer/ticket name where operationally appropriate.
+- Ticket category.
+- Event name.
+- Gate and check-in time.
+- Short confirmation sound or haptic feedback if supported.
+- Pause scanning briefly to prevent accidental immediate rescan.
+- Return to the scanner automatically after a configurable short
+  delay.
+Invalid
+- Red error treatment.
+- Large INVALID --- ENTRY DENIED message.
+- Explain that the ticket could not be verified.
+- Provide a manual lookup or supervisor escalation path.
+Already used
+- Amber or red warning treatment.
+- Large ALREADY USED --- ENTRY DENIED message.
+- Original check-in timestamp.
+- Original gate.
+- Staff/device information where available.
+- Supervisor escalation action.
+Refunded or cancelled
+- Clear TICKET CANCELLED / REFUNDED status.
+- Entry denied.
+- Provide a support or supervisor path.
+Offline / unable to verify
+- Clear UNABLE TO VERIFY message.
+- Do not display green success based only on a local QR match.
+- Explain the connection problem.
+- Offer retry or the approved offline procedure.
+5.4 Critical concurrent-scan behavior
+Two scanners may scan the same QR code at nearly the same time. The
+backend must perform an atomic check-in operation so that only one
+scanner can consume the ticket.
+
+The scanner must display success only after the server confirms that the
+ticket was valid and the check-in was successfully recorded.
+5.5 Offline strategy
+Concert venues can have poor connectivity. Offline support needs an
+explicit operational design; it is not safe to assume that multiple
+disconnected phones can independently validate and consume the same
+ticket without duplicates.
+
+Possible approaches: - Dedicated local venue network and local
+validation service. - Secure, synchronized offline ticket data with
+device-specific scan assignments. - Controlled single-device or
+single-gate offline operation. - Reconciliation and duplicate detection
+when connectivity returns.
+
+For an initial release, online validation with a clear failure state is
+safer than an incomplete offline implementation.
+6. Admin dashboard
+The admin dashboard is the operational control center. Its design should
+prioritize clarity, information density, and efficient workflows.
+6.1 Dashboard overview
+Recommended KPI cards: 1. Total revenue. 2. Tickets sold. 3. Tickets
+remaining. 4. Active events. 5. Total orders. 6. Checked-in attendees.
+
+Recommended supporting widgets: - Revenue over time. - Sales by event. -
+Ticket-category breakdown. - Check-ins over time. - Recent
+transactions. - Recent check-ins. - Events approaching capacity.
+
+Include date-range and event filters. Make it clear whether numbers
+represent all-time totals, a selected period, or a specific event.
+
+Avoid fake precision and unsupported comparisons. Every metric should
+have a defined calculation.
+6.2 Navigation
+Recommended sidebar:
+- Overview.
+- Events.
+- Tickets.
+- Orders.
+- Customers.
+- Check-ins.
+- Staff & Gates.
+- Promotions / Discount Codes.
+- Analytics & Reports.
+- Settings.
+Desktop: - Fixed or collapsible sidebar. - Top bar with global search,
+notifications, and profile. - Main content area with consistent page
+headers and actions.
+
+Mobile: - Drawer navigation or a compact bottom navigation for frequent
+tasks. - Keep important actions reachable. - Transform dense tables into
+stacked cards or carefully designed responsive data views.
+6.3 Event management
+The event listing should provide: - Search. - Date filters. - Status
+filters. - Event name. - Date. - Venue. - Tickets sold. - Capacity. -
+Revenue. - Status. - Actions menu.
+
+Suggested event statuses: - Draft. - Published. - Sales paused. - Sold
+out. - Completed. - Cancelled.
+
+Each event should have a detail workspace with tabs:
+
+  Tab         Contents
+  Overview    Performance and key event details
+Details     Name, description, images, venue, schedule
+Tickets     Ticket types, pricing, capacity, sales windows
+Orders      Purchases for this event
+Attendees   Customers and ticket information
+Check-ins   Scan statistics and activity
+Staff       Assigned staff and gates
+Settings    Visibility, restrictions, policies
+6.4 Create-event workflow
+Do not put every setting into one enormous form. Use a multi-step wizard
+with a progress indicator and the ability to save a draft.
+1. Basic information: Event name, description, category,
+   artist/performer.
+2. Schedule: Date, doors-open time, start/end time, timezone.
+3. Venue: Venue name, address, map/location, capacity.
+4. Ticket configuration: Categories, prices, quantities, sales
+   windows, limits.
+5. Media: Cover image and gallery.
+6. Policies: Age restriction, entry requirements,
+   refund/cancellation terms.
+7. Review and publish: Preview the customer-facing event page and
+   publish.
+Validate required fields at the relevant step. Make it possible to
+return to previous steps without losing data.
+6.5 Ticket management
+Each ticket type should support:
+
+  Setting              Description
+  Name                 Ticket category
+Price                Selling price
+Quantity             Allocated inventory
+Sales start          Start date/time
+Sales end            End date/time
+Per-customer limit   Purchase restriction
+Description          Included benefits
+Visibility           Public or hidden
+Status               Active, paused, sold out
+
+Show: - Quantity allocated. - Quantity sold. - Quantity reserved. -
+Quantity remaining. - Sales progress. - Sales status.
+
+Inventory must be enforced on the backend. Frontend counters are
+informational only. Use appropriate inventory reservation and release
+logic during checkout to prevent overselling.
+6.6 Orders
+The orders table should include: - Order ID. - Customer. - Email. -
+Event. - Ticket quantity. - Payment status. - Total amount. - Order
+date. - Refund status.
+
+Order details should show: - Payment and order timeline. - Purchased
+ticket records. - Ticket status. - Customer details. - Payment-provider
+reference. - Refund information. - Check-in history. - Email
+delivery/resend status.
+
+Admin actions may include: - View tickets. - Resend confirmation
+email. - Review payment. - Issue refunds according to permissions and
+policy. - Review check-in history.
+
+Use confirmation dialogs for destructive or financially significant
+actions.
+6.7 Customers
+Customer listing: - Name. - Email. - Phone, if collected. - Number of
+orders. - Total spend. - Last purchase. - Account status.
+
+Customer profile: - Contact information. - Purchase history. -
+Associated tickets. - Refund history. - Support notes, if needed and
+permission-controlled.
+
+Limit access to personal data according to role and operational need.
+6.8 Check-in analytics
+Useful metrics: - Expected attendees. - Successful check-ins. -
+Not-yet-checked-in attendees. - Check-ins by gate. - Check-ins over
+time. - Staff activity. - Duplicate scan attempts. - Invalid ticket
+attempts. - Offline or failed verification attempts.
+
+A live check-in chart is useful during an event. Clearly indicate the
+last refresh time and whether the data is live or delayed.
+6.9 Staff and gate management
+Support: - Staff accounts. - Role assignment. - Event assignment. - Gate
+assignment. - Device/session management. - Active/inactive status. -
+Scan activity. - Permission controls.
+
+Use role-based permissions. A gate staff member should not automatically
+have access to revenue, customer exports, refunds, or platform settings.
+7. Mobile-first and responsive design
+The product has several mobile contexts:
+1. Customer browsing and buying.
+2. Customer presenting a ticket.
+3. Gate staff scanning tickets.
+4. Admin checking operations from a phone.
+The scanner and customer ticket experience should receive the most
+careful mobile optimization.
+Mobile requirements
+  Element           Recommended behavior
+  Navigation        Drawer or bottom navigation
+Filters           Bottom sheet
+Event cards       Full-card tap
+Ticket quantity   Large plus/minus controls
+Checkout          Single-column layout
+Order summary     Collapsible
+Modals            Bottom sheets where suitable
+Tables            Responsive cards or controlled horizontal scrolling
+Notifications     Toasts or contextual alerts
+Buttons           At least 44--48px touch targets
+QR code           Large, high-contrast, unobstructed
+Scanner           Full-screen camera with minimal controls
+Responsive breakpoints
+Suggested starting points: - Mobile: 320--767px. - Tablet:
+768--1023px. - Desktop: 1024--1439px. - Large desktop: 1440px and above.
+
+Treat these as design-system breakpoints, not rigid device categories.
+Test real content at intermediate widths.
+
+Do not simply shrink desktop tables and sidebars. Reorganize the
+information based on the task and available space.
+8. Design system
+Use the existing brand identity as the source of truth. Do not introduce
+a competing color palette.
+
+Create semantic design tokens from the brand colors: - Primary. -
+Secondary. - Accent. - Background. - Surface. - Elevated surface. -
+Primary text. - Secondary text. - Border. - Success. - Warning. -
+Error. - Information.
+
+Status colors must remain distinguishable and meet contrast
+requirements. Do not rely on color alone.
+Typography
+Possible typefaces: - Inter. - Geist. - SF Pro, where licensing and
+availability permit.
+
+Suggested type scale:
+
+  Element             Suggested size
+  Hero heading              48--64px
+Page heading              30--36px
+Section heading           22--26px
+Card title                16--20px
+Body                      14--16px
+Metadata                  12--13px
+Buttons                   14--16px
+
+Use a limited number of weights. Maintain readable line lengths and
+strong heading hierarchy.
+Spacing
+Use a consistent 4px-based spacing system:
+
+  Token     Value
+  XS          4px
+SM          8px
+MD         12px
+LG         16px
+XL         24px
+2XL        32px
+3XL        48px
+4XL        64px
+Corner radius
+Suggested starting points: - Small controls: 8px. - Inputs: 10px. -
+Standard cards: 12--16px. - Feature cards: 20--24px. - Modal containers:
+20px.
+
+Use shadows sparingly. Prefer borders, surface contrast, and spacing for
+structure.
+Reusable components
+Build and document: - Primary, secondary, tertiary, and destructive
+buttons. - Inputs, textareas, selects, and search fields. - Checkboxes,
+radio buttons, and switches. - Status badges. - Event cards. - Ticket
+cards. - Ticket quantity selectors. - Navigation sidebar and top bar. -
+Tabs. - Dropdown menus. - Date pickers. - Data tables and pagination. -
+Modal and confirmation dialogs. - Toast notifications. - Empty states. -
+Skeleton loaders. - Error states. - File upload components. - Charts. -
+QR scanner overlay. - Payment summaries.
+
+Create components once and reuse them. Avoid slightly different versions
+of the same control on different screens.
+9. Animation and micro-interactions
+Use animation to communicate state and improve perceived quality, not as
+decoration.
+
+  Interaction         Suggested behavior
+  Event card hover    Slight image zoom
+Page navigation     Subtle fade or short transition
+Button press        Small scale/press feedback
+Modal opening       Fade and slight upward movement
+Ticket purchase     Success check animation
+QR scanning         Restrained scanning indicator
+Ticket accepted     Clear green confirmation transition
+Ticket rejected     Clear red confirmation transition
+Dashboard loading   Skeleton shimmer
+Dropdown            Short fade and slide
+
+Suggested durations: - Micro-interactions: 120--180ms. - Dropdowns:
+150--200ms. - Modals: 180--250ms. - Page transitions: 200--300ms.
+
+Respect reduced-motion preferences. Avoid animations that delay scanning
+or payment feedback.
+10. Complete screen inventory
+Customer platform
+- Homepage.
+- Event discovery.
+- Search results.
+- Event details.
+- Ticket selection.
+- Checkout --- customer details.
+- Checkout --- order review.
+- Checkout --- payment.
+- Payment success.
+- Payment failure.
+- My tickets.
+- Digital ticket details.
+- Order history.
+- Customer profile.
+- Login / registration.
+- Password recovery.
+- Empty states.
+- 404 page.
+- Support / contact.
+Gate scanner
+- Staff login.
+- Event selection.
+- Gate selection.
+- Scanner home.
+- QR scanning camera.
+- Valid ticket result.
+- Invalid ticket result.
+- Duplicate ticket result.
+- Refunded/cancelled ticket result.
+- Offline state.
+- Manual ticket lookup.
+- Recent scans.
+- Scanner settings.
+- Session expired / permission error.
+Admin platform
+- Admin login.
+- Dashboard overview.
+- Event listing.
+- Create-event wizard.
+- Event details.
+- Ticket configuration.
+- Ticket inventory.
+- Orders.
+- Order details.
+- Customers.
+- Customer details.
+- Check-in analytics.
+- Staff management.
+- Gate management.
+- Promotions / discount codes.
+- Refund management.
+- Reports.
+- Notifications.
+- Roles and permissions.
+- Platform settings.
+11. Email design
+Create branded transactional email templates for:
+1. Order confirmation.
+2. Ticket delivery.
+3. Payment failure.
+4. Refund confirmation.
+5. Event cancellation.
+6. Event schedule or venue changes.
+7. Ticket resend.
+The ticket delivery email should include: - Brand logo. - Clear order
+confirmation. - Event name, date, and venue. - Ticket category and
+quantity. - A clear View Ticket CTA. - QR code where appropriate and
+secure. - Support contact. - Relevant entry instructions.
+
+Ensure the ticket remains available in the customer's account
+independently of email delivery. Email delivery should be retriable and
+its status visible to authorized admins.
+12. Important technical requirements that affect UX
+  Requirement                         UX implication
+  Duplicate QR scanning               Show duplicate status and original
+scan details
+
+  Payment failure                     Allow retry without losing order
+context
+
+  Ticket availability                 Show accurate inventory and sales
+status
+
+  Refunds                             Clearly communicate
+refunded/cancelled status
+
+  Multiple gates                      Show assigned gate and staff
+information
+
+  Email delivery failure              Allow ticket retrieval and email
+resend
+
+  Poor connectivity                   Show clear offline and recovery
+states
+
+  Concurrent purchases                Prevent overselling through backend
+inventory controls
+
+  Multiple staff members              Enforce role-based access
+
+  Event cancellation                  Clearly communicate changes and
+ticket status
+Expired sessions                    Explain the issue and provide a
+safe re-authentication path
+Security, payment, and inventory rules must be enforced server-side. UI
+validation improves usability but does not replace backend validation.
+13. Design inspiration and references
+Study these products for specific patterns rather than copying their
+interfaces wholesale.
+Apple
+Study: - Typography. - Whitespace. - Product presentation. -
+Transitions. - Visual hierarchy. - Restrained use of effects.
+
+Website: https://www.apple.com/
+Ticketmaster
+Study: - Event discovery. - Event information. - Ticket selection. -
+Purchase flows. - Digital ticket management.
+
+Website: https://www.ticketmaster.com/
+Stripe
+Study: - Dashboard structure. - Analytics. - Tables. - Forms. - Payment
+management. - Status communication.
+
+Website: https://stripe.com/
+Linear
+Study: - Information density. - Sidebar navigation. - Keyboard
+interactions. - Component consistency. - Compact, efficient workflows.
+
+Website: https://linear.app/
+Eventbrite
+Study: - Event creation. - Event discovery. - Organizer tools. - Ticket
+management.
+
+Website: https://www.eventbrite.com/
+14. Recommended design and delivery roadmap
+Work in this order. Do not start by designing disconnected screens.
+Phase 1 --- Foundation
+- Review brand identity.
+- Define color and semantic tokens.
+- Establish typography and spacing.
+- Define responsive grid.
+- Build buttons, inputs, badges, cards, and navigation.
+- Document component states.
+Phase 2 --- Customer experience
+- Homepage.
+- Event discovery.
+- Event details.
+- Ticket selection.
+- Checkout.
+- Payment success and failure.
+Phase 3 --- Digital tickets
+- Ticket card.
+- QR presentation.
+- Ticket details.
+- Wallet integration, if supported.
+- Email templates.
+Phase 4 --- Gate scanner
+- Staff login.
+- Event and gate selection.
+- Scanner home.
+- QR camera.
+- Valid, invalid, duplicate, cancelled, and offline states.
+- Scan history.
+Phase 5 --- Admin dashboard
+- Overview.
+- Events.
+- Event creation.
+- Ticket configuration.
+- Orders.
+- Customers.
+- Check-in analytics.
+- Staff and gates.
+- Settings and permissions.
+Phase 6 --- Mobile adaptation
+- Responsive customer pages.
+- Mobile checkout.
+- Mobile ticket.
+- Scanner optimization.
+- Responsive admin views.
+Phase 7 --- Prototyping and testing
+Test complete end-to-end scenarios: - Customer buys a ticket. - Payment
+succeeds. - Ticket is generated and emailed. - Customer opens the
+ticket. - Staff scans a valid ticket. - Staff scans the same ticket
+again. - Another scanner attempts to scan the same ticket
+concurrently. - Payment fails and customer retries. - Ticket is refunded
+or cancelled. - Email delivery fails and admin resends it. - Scanner
+loses connectivity.
+
+Test with real users and real devices, especially at the venue entrance.
+A visually polished prototype is not proof that the scanner is
+operationally reliable.
+15. Final design direction
+The strongest version of this product should follow these rules:
+1. Customer website: Let event photography and clear event
+   information create excitement. Keep the purchase path obvious.
+2. Checkout: Minimize friction and disclose the full price before
+   payment.
+3. Digital ticket: Make the QR code easy to find, easy to scan, and
+   securely verifiable.
+4. Scanner: Optimize for speed, reliability, and unmistakable
+   validation states.
+5. Admin dashboard: Prioritize useful information density and
+   efficient workflows over oversized decorative cards.
+6. Mobile: Design mobile-specific layouts and interactions,
+   especially for tickets and scanning.
+7. Design system: Reuse components and tokens consistently across
+   all three experiences.
+8. Security: Enforce payment, inventory, and ticket-validation
+   rules on the backend.
+9. Accessibility: Use readable contrast, clear labels, keyboard
+   support, and status text in addition to color.
+10. Testing: Validate the full purchase-to-entry journey, including
+    failure and duplicate-scan scenarios.
+The result should feel like one coherent, professionally designed
+product with three purpose-built interfaces---not three unrelated
+applications.

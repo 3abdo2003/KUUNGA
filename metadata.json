@@ -1,0 +1,6 @@
+{
+  "name": "KUUNGA Ticketing",
+  "description": "Official concert ticketing platform, owner event management portal, and single-use QR gate verification for KUUNGA.",
+  "requestFramePermissions": ["camera"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
