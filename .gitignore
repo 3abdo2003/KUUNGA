@@ -1,8 +1,23 @@
+# Dependencies
 node_modules/
-build/
+**/node_modules/
+
+# Build output
 dist/
-coverage/
-.DS_Store
-*.log
-.env*
+**/dist/
+build/
+
+# Environment variables
+.env
+**/.env
 !.env.example
+!**/.env.example
+
+# Uploads (keep directory)
+backend/uploads/*
+!backend/uploads/.gitkeep
+
+# Logs & OS files
+*.log
+.DS_Store
+Thumbs.db

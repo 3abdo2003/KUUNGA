@@ -3,6 +3,7 @@ import {ArrowRight, Calendar, Check, MapPin} from 'lucide-react';
 import type {ConcertEvent} from '../../types';
 import {fmtMoney} from '../../data/mockData';
 import {EventPoster} from '../EventPoster';
+import {AdminAPI, getApiError} from '../../services/api';
 
 interface CustomerHomeViewProps {
   events: ConcertEvent[];
@@ -92,8 +93,9 @@ export function CustomerHomeView({
 }: CustomerHomeViewProps) {
   const [email, setEmail] = useState('');
   const [subscribed, setSubscribed] = useState(false);
+  const [subError, setSubError] = useState('');
 
-  const liveEvents = events.filter((e) => e.status !== 'Draft');
+  const liveEvents = events.filter((e) => e.status !== 'Draft' && e.status !== 'Archived' && e.status !== 'Cancelled');
   const featured =
     liveEvents.find((e) => e.id === featuredEventId) || liveEvents[0];
 
@@ -101,11 +103,16 @@ export function CustomerHomeView({
     document.getElementById('all-events')?.scrollIntoView({behavior: 'smooth'});
   };
 
-  const handleSubscribe = (e: FormEvent) => {
+  const handleSubscribe = async (e: FormEvent) => {
     e.preventDefault();
-    if (email.trim()) {
+    if (!email.trim()) return;
+    setSubError('');
+    try {
+      await AdminAPI.subscribeNewsletter(email.trim());
       setSubscribed(true);
       setEmail('');
+    } catch (err) {
+      setSubError(getApiError(err, 'Could not subscribe right now.'));
     }
   };
 
@@ -231,6 +238,7 @@ export function CustomerHomeView({
               >
                 Notify me
               </button>
+              {subError && <span className="text-xs text-[#B91C1C] self-center">{subError}</span>}
             </form>
           )}
         </div>
